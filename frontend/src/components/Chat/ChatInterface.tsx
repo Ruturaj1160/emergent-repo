@@ -14,7 +14,7 @@ import { useUIStore } from '../../stores/uiStore';
 import Message from './Message';
 import ChatInput from './ChatInput';
 import Sidebar from './Sidebar';
-import { Message as MessageType } from '../../types';
+import type { Message as MessageType } from '../../types';
 
 const DRAWER_WIDTH = 280;
 
