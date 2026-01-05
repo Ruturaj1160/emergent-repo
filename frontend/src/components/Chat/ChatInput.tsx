@@ -1,4 +1,4 @@
-import React, { useState, KeyboardEvent } from 'react';
+import React, { useState, type KeyboardEvent } from 'react';
 import { Box, TextField, IconButton, Paper, alpha } from '@mui/material';
 import { Send, Stop } from '@mui/icons-material';
 import { useUIStore } from '../../stores/uiStore';
