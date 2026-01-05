@@ -30,7 +30,7 @@ import { conversationsApi } from '../../api/conversations';
 import { useUIStore } from '../../stores/uiStore';
 import { useAuthStore } from '../../stores/authStore';
 import { useNavigate } from 'react-router-dom';
-import { Conversation } from '../../types';
+import type { Conversation } from '../../types';
 
 const DRAWER_WIDTH = 280;
 
