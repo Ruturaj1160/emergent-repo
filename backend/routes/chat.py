@@ -79,15 +79,21 @@ async def stream_chat(
                 system_message="You are a helpful, creative, and intelligent AI assistant."
             ).with_model("openai", "gpt-5.2")
             
-            # Get streaming response
-            full_response = ""
-            async for chunk in chat.send_message_stream(UserMessage(text=message_data.content)):
-                full_response += chunk
+            # Get response (non-streaming)
+            full_response = await asyncio.to_thread(
+                chat.send_message,
+                UserMessage(text=message_data.content)
+            )
+            
+            # Stream the response character by character for smooth UX
+            chunk_size = 5
+            for i in range(0, len(full_response), chunk_size):
+                chunk = full_response[i:i + chunk_size]
                 yield {
                     "event": "message",
                     "data": json.dumps({"content": chunk, "done": False})
                 }
-                await asyncio.sleep(0.01)  # Small delay for smoother streaming
+                await asyncio.sleep(0.02)  # Small delay for smoother streaming
             
             # Save assistant message
             assistant_message = Message(
