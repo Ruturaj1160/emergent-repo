@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Paper, Typography, Avatar, alpha } from '@mui/material';
 import { Person, SmartToy } from '@mui/icons-material';
 import ReactMarkdown from 'react-markdown';
-import { Message as MessageType } from '../../types';
+import type { Message as MessageType } from '../../types';
 
 interface MessageProps {
   message: MessageType;
