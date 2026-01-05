@@ -28,7 +28,6 @@ const ChatInterface: React.FC = () => {
   const isStreaming = useUIStore((state) => state.isStreaming);
   const streamingContent = useUIStore((state) => state.streamingContent);
   const setIsStreaming = useUIStore((state) => state.setIsStreaming);
-  const setStreamingContent = useUIStore((state) => state.setStreamingContent);
   const appendStreamingContent = useUIStore((state) => state.appendStreamingContent);
   const resetStreamingContent = useUIStore((state) => state.resetStreamingContent);
 
