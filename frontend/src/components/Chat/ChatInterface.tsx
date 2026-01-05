@@ -85,7 +85,7 @@ const ChatInterface: React.FC = () => {
         (chunk) => {
           appendStreamingContent(chunk);
         },
-        (messageId) => {
+        () => {
           setIsStreaming(false);
           queryClient.invalidateQueries({ queryKey: ['messages', currentConversationId] });
           queryClient.invalidateQueries({ queryKey: ['conversations'] });
