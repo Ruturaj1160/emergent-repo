@@ -4,7 +4,6 @@ import {
   Container,
   Typography,
   CircularProgress,
-  alpha,
   Fade,
 } from '@mui/material';
 import { SmartToy } from '@mui/icons-material';
