@@ -79,9 +79,8 @@ async def stream_chat(
                 system_message="You are a helpful, creative, and intelligent AI assistant."
             ).with_model("openai", "gpt-5.2")
             
-            # Get response (non-streaming)
-            full_response = await asyncio.to_thread(
-                chat.send_message,
+            # Get response (async call)
+            full_response = await chat.send_message(
                 UserMessage(text=message_data.content)
             )
             
