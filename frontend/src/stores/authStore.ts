@@ -9,7 +9,8 @@ interface AuthState {
   isAuthenticated: () => boolean;
 }
 
-export const useAuthStore = create<AuthState>()(n  persist(
+export const useAuthStore = create<AuthState>()(
+  persist(
     (set, get) => ({
       token: null,
       user: null,
