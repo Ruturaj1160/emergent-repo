@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import { Conversation, ConversationCreate, Message } from '../types';
+import type { Conversation, ConversationCreate, Message } from '../types';
 
 export const conversationsApi = {
   getAll: async (): Promise<Conversation[]> => {
