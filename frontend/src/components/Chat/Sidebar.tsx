@@ -20,7 +20,6 @@ import {
   Add,
   Menu as MenuIcon,
   Delete,
-  Edit,
   Logout,
   LightMode,
   DarkMode,
