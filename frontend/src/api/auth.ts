@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import { AuthResponse, LoginRequest, RegisterRequest } from '../types';
+import type { AuthResponse, LoginRequest, RegisterRequest } from '../types';
 
 export const authApi = {
   login: async (data: LoginRequest): Promise<AuthResponse> => {
