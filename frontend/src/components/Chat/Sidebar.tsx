@@ -220,6 +220,49 @@ const Sidebar: React.FC<SidebarProps> = ({ onNewChat }) => {
         <MenuIcon />
       </IconButton>
 
+      {!sidebarOpen && (
+        <Box
+          sx={{
+            position: 'fixed',
+            bottom: 16,
+            left: 16,
+            zIndex: 1300,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 1,
+          }}
+        >
+          <Tooltip title={darkMode ? 'Light Mode' : 'Dark Mode'} placement="right">
+            <IconButton
+              onClick={toggleDarkMode}
+              sx={{
+                bgcolor: 'background.paper',
+                boxShadow: 2,
+                '&:hover': { bgcolor: 'background.paper' },
+              }}
+              data-testid="theme-toggle-button-floating"
+            >
+              {darkMode ? <LightMode /> : <DarkMode />}
+            </IconButton>
+          </Tooltip>
+          
+          <Tooltip title="Logout" placement="right">
+            <IconButton
+              onClick={handleLogout}
+              color="error"
+              sx={{
+                bgcolor: 'background.paper',
+                boxShadow: 2,
+                '&:hover': { bgcolor: alpha('#f44336', 0.1) },
+              }}
+              data-testid="logout-button-floating"
+            >
+              <Logout />
+            </IconButton>
+          </Tooltip>
+        </Box>
+      )}
+
       <Drawer
         variant="persistent"
         open={sidebarOpen}
